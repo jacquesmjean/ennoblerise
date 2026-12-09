@@ -12,10 +12,18 @@ function clean(value: FormDataEntryValue | null, max = 2000): string {
   return String(value ?? '').trim().slice(0, max);
 }
 
+// Honeypot value, or a marker when the form was sent within 3 seconds of
+// appearing (see components/forms/Honeypot). Either one files the row as spam.
+function trap(formData: FormData): string {
+  const filled = clean(formData.get('website'), 200);
+  if (filled) return filled;
+  return formData.get('t_fast') === '1' ? 'too-fast' : '';
+}
+
 export async function submitInquiry(formData: FormData): Promise<ActionResult> {
   const supabase = createClient();
   const { error } = await supabase.from('inquiries').insert({
-    website: clean(formData.get('website'), 200),
+    website: trap(formData),
     name: clean(formData.get('name'), 160),
     email: clean(formData.get('email'), 200),
     topic: clean(formData.get('topic'), 60) || 'other',
@@ -29,7 +37,7 @@ export async function submitInquiry(formData: FormData): Promise<ActionResult> {
 export async function submitJoinApplication(formData: FormData): Promise<ActionResult> {
   const supabase = createClient();
   const { error } = await supabase.from('join_applications').insert({
-    website: clean(formData.get('website'), 200),
+    website: trap(formData),
     role: clean(formData.get('role'), 40) || 'volunteer',
     name: clean(formData.get('name'), 160),
     email: clean(formData.get('email'), 200),
@@ -48,7 +56,7 @@ export async function submitPledge(formData: FormData): Promise<ActionResult> {
     return { ok: false, error: 'Invalid amount' };
   }
   const { error } = await supabase.from('pledges').insert({
-    website: clean(formData.get('website'), 200),
+    website: trap(formData),
     donor_name: clean(formData.get('name'), 160),
     donor_email: clean(formData.get('email'), 200),
     amount,
@@ -78,7 +86,7 @@ export async function subscribeNewsletter(formData: FormData): Promise<ActionRes
 export async function submitConciergeMessage(formData: FormData): Promise<ActionResult> {
   const supabase = createClient();
   const { error } = await supabase.from('inquiries').insert({
-    website: clean(formData.get('website'), 200),
+    website: trap(formData),
     name: clean(formData.get('name'), 160),
     email: clean(formData.get('email'), 200),
     topic: clean(formData.get('topic'), 60) || 'concierge',
@@ -92,7 +100,7 @@ export async function submitConciergeMessage(formData: FormData): Promise<Action
 export async function submitScholarshipApplication(formData: FormData): Promise<ActionResult> {
   const supabase = createClient();
   const { error } = await supabase.from('scholarship_applications').insert({
-    website: clean(formData.get('website'), 200),
+    website: trap(formData),
     name: clean(formData.get('name'), 160),
     email: clean(formData.get('email'), 200),
     phone: clean(formData.get('phone'), 40),
