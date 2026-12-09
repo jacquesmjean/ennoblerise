@@ -89,20 +89,27 @@ export default async function ChallengePage({
         </div>
       </section>
 
-      {/* Promo image */}
+      {/* Poster to share */}
       <section className="bg-ivory pb-16 md:pb-20">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <Reveal>
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-12 md:px-8">
+          <Reveal className="md:col-span-6 md:col-start-1">
             <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-navy/10">
               <Image
-                src="/images/challenge-promo.jpg"
+                src={`/images/challenge/announcement-${lang}.jpg`}
                 alt={c.title}
-                width={1376}
-                height={768}
+                width={1080}
+                height={1350}
                 className="h-auto w-full"
-                sizes="(max-width: 768px) 100vw, 72rem"
+                sizes="(max-width: 768px) 100vw, 36rem"
               />
             </div>
+          </Reveal>
+          <Reveal className="md:col-span-5 md:col-start-8" delay={120}>
+            <h2 className="font-display text-3xl font-semibold text-navy">{c.shareTitle}</h2>
+            <p className="mt-4 font-body leading-[1.8] text-ink/80">{c.shareBody}</p>
+            <a href={`/images/challenge/announcement-${lang}.jpg`} download className="btn-ghost-dark mt-6 inline-flex">
+              {c.shareCta}
+            </a>
           </Reveal>
         </div>
       </section>

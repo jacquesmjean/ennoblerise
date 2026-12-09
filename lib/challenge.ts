@@ -13,7 +13,7 @@ export const CHALLENGE = {
   ageOn: '2027-01-20',
   minAge: 13,
   maxAge: 20,
-  maxMb: Number(process.env.NEXT_PUBLIC_CHALLENGE_MAX_MB || 50),
+  maxMb: Number(process.env.NEXT_PUBLIC_CHALLENGE_MAX_MB || 250),
   consentVersion: 'voices-2027-rules-2026-12-09',
   countries: ['US', 'GB', 'BZ', 'HT', 'LK', 'IN', 'ZA', 'NG', 'CM'] as const,
 };
