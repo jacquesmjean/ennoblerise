@@ -95,7 +95,7 @@ const en = {
     guardianConsent:
       'I am the parent or legal guardian of the entrant named in this form. I have read the Official Rules of the "Voices of Love & Gratitude" Global Youth Challenge and I agree to them on my child’s behalf and my own. I confirm my child made this video, that everyone who appears in it agreed to appear, and that it contains no copyrighted music or material we do not have the right to use. I give EnnobleRise Global Trust the free, worldwide, permanent, nonexclusive license described in section 12 of the rules to use the video, my child’s first name, country and likeness in its media and fundraising. I understand that any prize will be paid to me, and that the Trust will not make my child’s contact details public.',
     entrantConsent:
-      'I am 13 to 20 years old, I live in one of the nine challenge countries, and I have read and accept the Official Rules. This video is my own work, everyone in it agreed to appear, and it uses no copyrighted music. I give EnnobleRise Global Trust permission to share and use my video as described in the rules.',
+      'I am 13 to 20 years old, I live in one of the nine challenge countries, and I have read and accept the Official Rules. This video is my own work, everyone in it agreed to appear, and it contains no copyrighted material I do not have the right to use. I give EnnobleRise Global Trust permission to share and use my video as described in the rules.',
     rulesLink: 'Official Rules',
     submit: 'Send my entry',
     uploading: (pct: number) => `Uploading your video: ${pct}%. Please keep this page open.`,
@@ -135,7 +135,7 @@ export type ChallengeContent = typeof en;
 const fr: ChallengeContent = {
   metaTitle: 'Voix d’Amour et de Gratitude : Défi Mondial des Jeunes | EnnobleRise Global Trust',
   metaDescription:
-    'Jeunes de 13 à 20 ans dans neuf pays : réalisez une vidéo de 2 à 3 minutes pour une personne qui a changé votre vie. Prix de 100 $, 75 $ et 50 $. Inscriptions dès le 14 décembre 2026.',
+    'Jeunes de 13 à 20 ans dans neuf pays : réalisez une vidéo de 2 à 3 minutes pour une personne qui a changé votre vie. Prix de 100, 75 et 50 dollars américains. Inscriptions dès le 14 décembre 2026.',
   kicker: 'Défi Mondial des Jeunes',
   title: 'Voix d’Amour et de Gratitude',
   sub: 'Qui a cru en vous avant que vous ne croyiez en vous ? Dites-le au monde. Réalisez une vidéo de 2 à 3 minutes pour une personne qui a changé votre vie en bien.',
@@ -146,7 +146,7 @@ const fr: ChallengeContent = {
     { label: 'Où', value: 'États-Unis, Royaume-Uni, Belize, Haïti, Sri Lanka, Inde, Afrique du Sud, Nigeria, Cameroun' },
     { label: 'Vidéo', value: '2 à 3 minutes, en français ou en anglais' },
     { label: 'Date limite', value: '20 janvier 2027, 23 h 59, heure du centre des États-Unis' },
-    { label: 'Prix', value: '100 $, 75 $ et 50 $, plus des certificats' },
+    { label: 'Prix', value: '100, 75 et 50 dollars américains, plus des certificats' },
     { label: 'Gagnants', value: '14 février 2027' },
   ],
   stepsTitle: 'Comment participer',
@@ -162,12 +162,12 @@ const fr: ChallengeContent = {
     { date: '20 janvier 2027', label: 'Clôture à 23 h 59, heure du centre des États-Unis' },
     { date: '21 au 24 janvier', label: 'Notre équipe examine chaque vidéo' },
     { date: '25 janvier au 10 février', label: 'Vote du public' },
-    { date: '14 février 2027', label: 'Annonce des gagnants, jour de la Saint-Valentin' },
+    { date: '14 février 2027', label: 'Annonce des gagnants, le jour de la Saint-Valentin' },
   ],
   noDonation: 'Aucun don n’est nécessaire pour participer, voter ou gagner. Un don n’ajoute aucun vote.',
   shareTitle: 'Faites passer le mot',
-  shareBody: 'Chaque jeune a quelqu\u2019un à remercier. Partagez cette affiche avec un élève, un enseignant, un parent ou un groupe de jeunes près de chez vous.',
-  shareCta: 'Télécharger l\u2019affiche',
+  shareBody: 'Chaque jeune a quelqu’un à remercier. Partagez cette affiche avec un élève, un enseignant, un parent ou un groupe de jeunes près de chez vous.',
+  shareCta: 'Télécharger l’affiche',
   giveTitle: 'Envie d’aller plus loin ?',
   giveBody: 'Chaque don aide des jeunes du monde entier à apprendre, à mener et à s’élever. Donner est facultatif et n’a aucun effet sur le défi.',
   giveCta: 'Faire un don à EnnobleRise',
@@ -186,7 +186,7 @@ const fr: ChallengeContent = {
     country: 'Pays de résidence',
     countryPick: 'Choisissez votre pays',
     city: 'Ville',
-    email: 'Courriel',
+    email: 'Adresse courriel',
     whatsapp: 'Numéro WhatsApp (avec l’indicatif du pays)',
     contactHint: 'Indiquez au moins l’un des deux : courriel ou WhatsApp.',
     language: 'Langue de votre vidéo',
@@ -215,9 +215,9 @@ const fr: ChallengeContent = {
     guardianContact: 'Courriel ou WhatsApp du parent ou tuteur',
     guardianCountry: 'Pays du parent ou tuteur',
     guardianConsent:
-      'Je suis le parent ou le tuteur légal du participant nommé dans ce formulaire. J’ai lu le règlement officiel du Défi Mondial des Jeunes « Voix d’Amour et de Gratitude » et je l’accepte au nom de mon enfant et en mon nom. Je confirme que mon enfant a réalisé cette vidéo, que toutes les personnes qui y apparaissent ont accepté d’y figurer, et qu’elle ne contient aucune musique ni aucun contenu protégé que nous n’avons pas le droit d’utiliser. J’accorde à EnnobleRise Global Trust la licence gratuite, mondiale, permanente et non exclusive décrite à l’article 12 du règlement pour utiliser la vidéo, le prénom, le pays et l’image de mon enfant dans ses médias et ses actions de collecte de fonds. Je comprends que tout prix me sera versé et que la fiducie ne rendra pas publiques les coordonnées de mon enfant.',
+      'Je suis le parent ou le tuteur légal du participant nommé dans ce formulaire. J’ai lu le règlement officiel du Défi Mondial des Jeunes « Voix d’Amour et de Gratitude » et je l’accepte pour mon enfant et pour moi-même. Je confirme que mon enfant a réalisé cette vidéo, que toutes les personnes qui y apparaissent ont accepté d’y figurer, et qu’elle ne contient aucune musique ni aucun contenu protégé que nous n’avons pas le droit d’utiliser. J’accorde à EnnobleRise Global Trust la licence gratuite, mondiale, perpétuelle et non exclusive décrite à l’article 12 du règlement pour utiliser la vidéo, le prénom, le pays et l’image de mon enfant dans ses médias et ses actions de collecte de fonds. Je comprends que tout prix me sera versé et que la fiducie ne rendra pas publiques les coordonnées de mon enfant.',
     entrantConsent:
-      'J’ai entre 13 et 20 ans, je vis dans l’un des neuf pays du défi, et j’ai lu et j’accepte le règlement officiel. Cette vidéo est ma propre création, toutes les personnes qui y apparaissent ont accepté d’y figurer, et elle ne contient aucune musique protégée. J’autorise EnnobleRise Global Trust à partager et utiliser ma vidéo comme le prévoit le règlement.',
+      'J’ai entre 13 et 20 ans, je réside dans l’un des neuf pays du défi, et j’ai lu et j’accepte le règlement officiel. Cette vidéo est ma propre création, toutes les personnes qui y apparaissent ont accepté d’y figurer, et elle ne contient aucun contenu protégé par le droit d’auteur que je n’ai pas le droit d’utiliser. J’autorise EnnobleRise Global Trust à partager et utiliser ma vidéo comme le prévoit le règlement.',
     rulesLink: 'Règlement officiel',
     submit: 'Envoyer ma participation',
     uploading: (pct: number) => `Envoi de votre vidéo : ${pct} %. Gardez cette page ouverte.`,
