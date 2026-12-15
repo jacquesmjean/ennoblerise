@@ -14,11 +14,18 @@ export const CHALLENGE = {
   minAge: 13,
   maxAge: 20,
   maxMb: Number(process.env.NEXT_PUBLIC_CHALLENGE_MAX_MB || 250),
-  consentVersion: 'voices-2027-rules-2026-12-12',
+  // 2026-12-15: the form now asks who is agreeing to the rules (the entrant, 18 to 20,
+  // or a parent or guardian for an entrant under 18). The rules text itself is unchanged.
+  consentVersion: 'voices-2027-rules-2026-12-15',
   countries: ['US', 'GB', 'BZ', 'HT', 'LK', 'IN', 'ZA', 'NG', 'CM'] as const,
 };
 
 export type ChallengeCountry = (typeof CHALLENGE.countries)[number];
+
+// Who agrees to the rules: the entrant alone (18 to 20) or a parent or legal
+// guardian (entrant under 18). The database refuses a choice that does not
+// match the date of birth.
+export type ConsentRole = 'self_adult' | 'parent_guardian';
 
 export function yearsBetween(dob: string, on: Date): number {
   const [y, m, d] = dob.split('-').map(Number);
@@ -93,6 +100,7 @@ export type EntryPayload = {
   video_link: string | null;
   video_size: number | null;
   video_type: string | null;
+  consent_role: ConsentRole;
   entrant_consent: boolean;
   guardian_name: string | null;
   guardian_relationship: string | null;
@@ -105,6 +113,7 @@ export type EntryPayload = {
 const KNOWN = [
   'challenge_closed', 'contact_required', 'email_invalid', 'age_out_of_range',
   'consent_required', 'guardian_required', 'video_required', 'video_invalid', 'video_missing',
+  'role_required', 'role_needs_parent', 'role_parent_not_needed',
 ];
 
 export async function saveEntry(entry: EntryPayload): Promise<{ ok: boolean; error?: string }> {

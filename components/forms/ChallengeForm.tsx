@@ -12,6 +12,7 @@ import {
   saveEntry,
   uploadVideo,
   videoExt,
+  type ConsentRole,
 } from '@/lib/challenge';
 
 type Phase = 'loading' | 'notOpen' | 'open' | 'closed';
@@ -44,6 +45,7 @@ export default function ChallengeForm({
   const [phase, setPhase] = useState<Phase>('loading');
   const [preview, setPreview] = useState(false);
   const [dob, setDob] = useState('');
+  const [role, setRole] = useState<'' | ConsentRole>('');
   const [mode, setMode] = useState<'upload' | 'link'>('upload');
   const [file, setFile] = useState<File | null>(null);
   const [fileNote, setFileNote] = useState('');
@@ -68,6 +70,15 @@ export default function ChallengeForm({
   const minor = dob ? isMinorToday(dob) : false;
   const age = dob ? ageAtClose(dob) : NaN;
   const ageOut = dob && Number.isFinite(age) && (age < CHALLENGE.minAge || age > CHALLENGE.maxAge);
+  // The choice of who agrees must match the date of birth. The database checks the same thing.
+  const roleMismatch: '' | 'role_needs_parent' | 'role_parent_not_needed' =
+    !dob || ageOut || !role
+      ? ''
+      : minor && role === 'self_adult'
+        ? 'role_needs_parent'
+        : !minor && role === 'parent_guardian'
+          ? 'role_parent_not_needed'
+          : '';
 
   function pickFile(next: File | null) {
     setFile(next);
@@ -105,6 +116,11 @@ export default function ChallengeForm({
     if (ageOut) return setError(f.errors.age_out_of_range);
     if (!get('country')) return setError(f.errors.country_required);
     if (!get('email') && !get('whatsapp')) return setError(f.errors.contact_required);
+    if (!role) return setError(f.errors.role_required);
+    const minorNow = isMinorToday(get('date_of_birth', 10));
+    if (minorNow && role === 'self_adult') return setError(f.errors.role_needs_parent);
+    if (!minorNow && role === 'parent_guardian') return setError(f.errors.role_parent_not_needed);
+    const asParent = role === 'parent_guardian';
 
     let link: string | null = null;
     if (mode === 'link') {
@@ -136,7 +152,6 @@ export default function ChallengeForm({
     }
 
     setBusy('save');
-    const minorNow = isMinorToday(get('date_of_birth', 10));
     const res = await saveEntry({
       id: idRef.current,
       website: get('website') || (fd.get('t_fast') === '1' ? 'too-fast' : ''),
@@ -154,12 +169,13 @@ export default function ChallengeForm({
       video_link: link,
       video_size: mode === 'upload' && file ? file.size : null,
       video_type: mode === 'upload' && file ? file.type || videoExt(file) : null,
-      entrant_consent: fd.get('entrant_consent') === 'on',
-      guardian_name: minorNow ? get('guardian_name', 160) : null,
-      guardian_relationship: minorNow ? get('guardian_relationship', 80) : null,
-      guardian_contact: minorNow ? get('guardian_contact') : null,
-      guardian_country: minorNow ? get('guardian_country', 90) : null,
-      guardian_consent: minorNow ? fd.get('guardian_consent') === 'on' : false,
+      consent_role: role,
+      entrant_consent: !asParent && fd.get('entrant_consent') === 'on',
+      guardian_name: asParent ? get('guardian_name', 160) : null,
+      guardian_relationship: asParent ? get('guardian_relationship', 80) : null,
+      guardian_contact: asParent ? get('guardian_contact') : null,
+      guardian_country: asParent ? get('guardian_country', 90) : null,
+      guardian_consent: asParent && fd.get('guardian_consent') === 'on',
       locale,
     });
     setBusy('');
@@ -327,8 +343,37 @@ export default function ChallengeForm({
         </div>
       </fieldset>
 
-      {minor && !ageOut && (
-        <fieldset className="mt-10 border-l-2 border-gold bg-sand/60 p-5 md:p-6" disabled={!!busy}>
+      <fieldset className="mt-10" disabled={!!busy}>
+        <legend className="kicker text-gold">{f.agreement}</legend>
+        <p className="label mt-4 text-navy/70">{f.consentRoleTitle} *</p>
+        <div className="flex flex-col gap-2">
+          {(['self_adult', 'parent_guardian'] as const).map((r) => (
+            <label
+              key={r}
+              className="flex cursor-pointer items-start gap-3 border border-navy/15 px-4 py-3 font-body text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10"
+            >
+              <input
+                type="radio"
+                name="consent_role"
+                value={r}
+                required
+                checked={role === r}
+                onChange={() => setRole(r)}
+                className="mt-0.5 flex-shrink-0 accent-navy"
+              />
+              <span>{r === 'self_adult' ? f.roleSelf : f.roleParent}</span>
+            </label>
+          ))}
+        </div>
+        {roleMismatch && (
+          <p role="alert" className="mt-3 font-body text-[13px] leading-relaxed text-coral">
+            {f.errors[roleMismatch]}
+          </p>
+        )}
+      </fieldset>
+
+      {role === 'parent_guardian' && !roleMismatch && !ageOut && (
+        <fieldset className="mt-8 border-l-2 border-gold bg-sand/60 p-5 md:p-6" disabled={!!busy}>
           <legend className="sr-only">{f.guardianTitle}</legend>
           <p className="font-display text-xl font-semibold text-navy">{f.guardianTitle}</p>
           <p className="mt-2 font-body text-[14px] leading-relaxed text-ink/75">{f.guardianIntro}</p>
@@ -352,20 +397,27 @@ export default function ChallengeForm({
           </div>
           <label className="mt-5 flex gap-3 font-body text-[13.5px] leading-relaxed text-ink/80">
             <input type="checkbox" name="guardian_consent" required className="mt-1 h-4 w-4 flex-shrink-0 accent-navy" />
-            <span>{f.guardianConsent}</span>
+            <span>
+              {f.guardianConsent}{' '}
+              <Link href={rulesHref} target="_blank" className="border-b border-gold/60 font-semibold text-navy hover:text-gold">
+                {f.rulesLink}
+              </Link>
+            </span>
           </label>
         </fieldset>
       )}
 
-      <label className="mt-8 flex gap-3 font-body text-[13.5px] leading-relaxed text-ink/80">
-        <input type="checkbox" name="entrant_consent" required disabled={!!busy} className="mt-1 h-4 w-4 flex-shrink-0 accent-navy" />
-        <span>
-          {f.entrantConsent}{' '}
-          <Link href={rulesHref} target="_blank" className="border-b border-gold/60 font-semibold text-navy hover:text-gold">
-            {f.rulesLink}
-          </Link>
-        </span>
-      </label>
+      {role === 'self_adult' && !roleMismatch && (
+        <label className="mt-8 flex gap-3 font-body text-[13.5px] leading-relaxed text-ink/80">
+          <input type="checkbox" name="entrant_consent" required disabled={!!busy} className="mt-1 h-4 w-4 flex-shrink-0 accent-navy" />
+          <span>
+            {f.entrantConsent}{' '}
+            <Link href={rulesHref} target="_blank" className="border-b border-gold/60 font-semibold text-navy hover:text-gold">
+              {f.rulesLink}
+            </Link>
+          </span>
+        </label>
+      )}
 
       {error && (
         <p role="alert" className="mt-6 border border-coral/50 bg-coral/10 px-4 py-3 font-body text-sm text-navy">
